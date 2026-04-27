@@ -1,0 +1,88 @@
+@startuml
+'https://plantuml.com/class-diagram
+
+title Bulls & Cows - Integrated Class Diagram
+
+' --- Enumerations ---
+enum GameStatus {
+    WAITING
+    IN_PROGRESS
+    WON
+    LOST
+}
+
+' --- Classes ---
+
+class Game {
+    - player1: Player
+    - player2: Player
+    - currentRound: Round
+    - status: GameStatus
+    + Game(p1: Player, p2: Player)
+    + start(): void
+    + isGameOver(): boolean
+}
+
+abstract class Player {
+    # name: String
+    # secretCode: SecretNumber
+    + {abstract} setupCode(): void
+    + {abstract} makeGuess(): String
+    + getName(): String
+}
+
+class HumanPlayer extends Player {
+    + setupCode(): void
+    + makeGuess(): String
+}
+
+abstract class AiPlayer extends Player {
+    ' Base class for all AI difficulties
+}
+
+class EasyAI extends AiPlayer {
+    + makeGuess(): String
+}
+
+class MediumAI extends AiPlayer {
+    + makeGuess(): String
+}
+
+class HardAI extends AiPlayer {
+    + makeGuess(): String
+}
+
+class Round {
+    - roundNumber: int
+    - maxRounds: int = 7
+    - history: List<String>
+    + Round(number: int)
+    + executeTurn(p: Player, target: SecretNumber): Result
+    + isLastRound(): boolean
+}
+
+class SecretNumber {
+    - code: String
+    + SecretNumber(code: String)
+    + isValid(): boolean
+    + compare(other: SecretNumber): Result
+}
+
+class Result {
+    - bulls: int
+    - cows: int
+    + Result(b: int, c: int)
+    + isFullMatch(): boolean
+    + toString(): String
+}
+
+' --- Relationships ---
+
+Game "1" *-- "2" Player : consists of
+Game "1" *-- "1" Round : manages
+Player "1" --> "1" SecretNumber : owns
+Round ..> Result : produces
+SecretNumber ..> Result : creates via comparison
+
+
+@enduml

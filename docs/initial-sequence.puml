@@ -1,0 +1,52 @@
+@startuml
+scale 1
+title Bulls & Cows - Logic Flow (Sequence Diagram)
+
+actor "User (Human)" as User
+participant "Main App" as App
+participant "Game" as G
+participant "Player" as P
+participant "SecretNumber" as SN
+participant "Round" as R
+
+== Initialization ==
+User -> App: Launch and choose mode/difficulty
+App -> G: new Game(Human, AI)
+activate G
+
+G -> P: setupCode()
+P -> SN: new SecretNumber(input)
+activate SN
+SN -> SN: isValid()
+SN --> P: instance
+deactivate SN
+
+== Game Loop (Max 7 Rounds) ==
+loop until status == WON or round == 7
+    G -> R: new Round(count)
+    activate R
+
+    R -> P: makeGuess()
+    P --> R: guessedString
+
+    R -> SN: compare(guessedString)
+    activate SN
+    SN -> Result: new Result(bulls, cows)
+    SN --> R: Result object
+    deactivate SN
+
+    R -> R: log(guess, result)
+    R --> G: return Result
+    deactivate R
+
+    alt result.isFullMatch()
+        G -> G: setStatus(WON)
+    else count == 7
+        G -> G: setStatus(LOST)
+    end
+end
+
+G -> User: Display Final Result (Win/Loss)
+deactivate G
+
+@endum
