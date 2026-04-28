@@ -10,14 +10,14 @@ import java.util.stream.Collectors;
 import static model.SecretCode.generateRandomCode;
 
 public abstract class AiPlayer extends Player{
-    private SecretCode secretCode;
+
     public AiPlayer(String name) {
         super(name);
     }
 
-    @Override
-    protected void setupCode() {
-        this.secretCode = generateRandomCode();
+    public void generateAndSetRandomCode() {
+        String randomCode = generateRandomCode();
+        this.setupCode(randomCode);
     }
 
 

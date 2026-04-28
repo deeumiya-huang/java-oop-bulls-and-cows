@@ -7,10 +7,6 @@ public class FilePlayer extends Player{
         super(name, secretCode);
     }
 
-    @Override
-    void setupCode() {
-
-    }
 
     @Override
     String makeGuess() {

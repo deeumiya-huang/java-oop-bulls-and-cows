@@ -10,7 +10,14 @@ public abstract class Player {
         this.name = name;
     }
 
-    abstract void setupCode();
+    protected boolean setupCode(String code) {
+        if (SecretCode.isValid(code)) {
+            this.secretCode = new SecretCode(code);
+            return true;
+        } else {
+            return false;
+        }
+    };
     abstract String makeGuess();
 
     public String getName() {

@@ -7,10 +7,6 @@ public class HumanPlayer extends Player{
         super(name);
     }
 
-    @Override
-    void setupCode() {
-
-    }
 
     @Override
     String makeGuess() {
