@@ -3,8 +3,8 @@ package player;
 import model.SecretCode;
 
 public class MediumAI extends AiPlayer{
-    public MediumAI(String name, SecretCode secretCode) {
-        super(name, secretCode);
+    public MediumAI(String name) {
+        super(name);
     }
 
     @Override

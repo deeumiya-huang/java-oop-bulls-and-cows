@@ -3,8 +3,8 @@ package player;
 import model.SecretCode;
 
 public class FilePlayer extends Player{
-    public FilePlayer(String name, SecretCode secretCode) {
-        super(name, secretCode);
+    public FilePlayer(String name) {
+        super(name);
     }
 
 

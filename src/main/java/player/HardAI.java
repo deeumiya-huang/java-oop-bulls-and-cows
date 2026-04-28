@@ -3,8 +3,8 @@ package player;
 import model.SecretCode;
 
 public class HardAI extends AiPlayer{
-    public HardAI(String name, SecretCode secretCode) {
-        super(name, secretCode);
+    public HardAI(String name) {
+        super(name);
     }
 
     @Override
