@@ -12,17 +12,21 @@ public class SecretCode {
         this.value = value;
     }
 
-    public static SecretCode generateRandomCode() {
+    public static boolean isValid(String code) {
+
+        return true;
+    }
+
+    public static String generateRandomCode() {
         List<Integer> numbers = new ArrayList<>();
         for (int i = 0; i < 10; i++) {
             numbers.add(i);
         }
         Collections.shuffle(numbers);
-        String randomCode = numbers.stream()
+        return numbers.stream()
                 .limit(4)
                 .map(String::valueOf)
                 .collect(Collectors.joining());
-        return new SecretCode(randomCode);
     }
 
     @Override
