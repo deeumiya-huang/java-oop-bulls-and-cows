@@ -29,6 +29,9 @@ loop until status == WON or round == 7
     R -> P: makeGuess()
     P --> R: guessedString
 
+    R -> P: getSecretCode()
+    P --> R: SecretCode Object
+
     R -> SN: compare(guessedString)
     activate SN
     SN -> Result: new Result(bulls, cows)
@@ -36,8 +39,10 @@ loop until status == WON or round == 7
     deactivate SN
 
     R -> R: log(guess, result)
-    R --> G: return Result
+    R --> G: return Result (and result string)
     deactivate R
+
+    G -> G: history.add(resultString)
 
     alt result.isFullMatch()
         G -> G: setStatus(WON)
@@ -46,6 +51,12 @@ loop until status == WON or round == 7
     end
 end
 
+== Finalization & Logging ==
+G -> G: writeIntoLog(history, logger)
+G -> FL: writeAll(history)
+    activate FL
+    FL --> G: success
+    deactivate FL
 G -> User: Display Final Result (Win/Loss)
 deactivate G
 
