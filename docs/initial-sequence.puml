@@ -6,7 +6,7 @@ actor "User (Human)" as User
 participant "Main App" as App
 participant "Game" as G
 participant "Player" as P
-participant "SecretNumber" as SN
+participant "SecretCode" as SC
 participant "Round" as R
 
 == Initialization ==
@@ -15,11 +15,11 @@ App -> G: new Game(Human, AI)
 activate G
 
 G -> P: setupCode()
-P -> SN: new SecretNumber(input)
-activate SN
-SN -> SN: isValid()
-SN --> P: instance
-deactivate SN
+P -> SC: new SecretCode(input)
+activate SC
+SC -> SC: isValid()
+SC --> P: instance
+deactivate SC
 
 == Game Loop (Max 7 Rounds) ==
 loop until status == WON or round == 7
@@ -32,11 +32,11 @@ loop until status == WON or round == 7
     R -> P: getSecretCode()
     P --> R: SecretCode Object
 
-    R -> SN: compare(guessedString)
-    activate SN
-    SN -> Result: new Result(bulls, cows)
-    SN --> R: Result object
-    deactivate SN
+    R -> SC: compare(guessedString)
+    activate SC
+    SC -> Result: new Result(bulls, cows)
+    SC --> R: Result object
+    deactivate SC
 
     R -> R: log(guess, result)
     R --> G: return Result (and result string)
