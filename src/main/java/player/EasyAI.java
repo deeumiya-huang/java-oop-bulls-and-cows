@@ -11,6 +11,6 @@ public class EasyAI extends AiPlayer{
 
     @Override
     String makeGuess() {
-        return generateRandomCode().toString();
+        return generateRandomCode();
     }
 }
