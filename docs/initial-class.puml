@@ -3,7 +3,6 @@
 
 title Bulls & Cows - Integrated Class Diagram
 
-' --- Enumerations ---
 enum GameStatus {
     WAITING
     IN_PROGRESS
@@ -11,24 +10,30 @@ enum GameStatus {
     LOST
 }
 
-' --- Classes ---
 
 class Game {
     - player1: Player
     - player2: Player
     - currentRound: Round
+    - logger: FileLogger
     - status: GameStatus
+    - history: List<String>
     + Game(p1: Player, p2: Player)
     + start(): void
     + isGameOver(): boolean
+    + writeIntoLog(history, logger): void
 }
+note right of Game::isGameOver
+ use FileLogger to save log when game is over.
+end note
 
 abstract class Player {
     # name: String
-    # secretCode: SecretNumber
+    # secretCode: SecretCode
     + {abstract} setupCode(): void
     + {abstract} makeGuess(): String
     + getName(): String
+    + getSecretCode(): SecretCode
 }
 
 class HumanPlayer extends Player {
@@ -36,8 +41,12 @@ class HumanPlayer extends Player {
     + makeGuess(): String
 }
 
+class FilePlayer extends Player {
+    + setupCode(): void
+    + makeGuess(): String
+}
 abstract class AiPlayer extends Player {
-    ' Base class for all AI difficulties
+    + setupCode(): void
 }
 
 class EasyAI extends AiPlayer {
@@ -55,17 +64,18 @@ class HardAI extends AiPlayer {
 class Round {
     - roundNumber: int
     - maxRounds: int = 7
-    - history: List<String>
+    - result: Result
     + Round(number: int)
-    + executeTurn(p: Player, target: SecretNumber): Result
+    + getRoundResult(p: Player, target: SecretCode): Result
     + isLastRound(): boolean
+    + getResultString(): String
 }
 
-class SecretNumber {
+class SecretCode {
     - code: String
-    + SecretNumber(code: String)
+    + SecretCode(code: String)
     + isValid(): boolean
-    + compare(other: SecretNumber): Result
+    + compare(other: SecretCode): Result
 }
 
 class Result {
@@ -76,13 +86,21 @@ class Result {
     + toString(): String
 }
 
+class FileLogger {
+    - filePath: String
+    + FileLogger(path: String)
+    + writeAll(history: List<String>): void
+    + clearLog(): void
+}
+
 ' --- Relationships ---
 
 Game "1" *-- "2" Player : consists of
-Game "1" *-- "1" Round : manages
-Player "1" --> "1" SecretNumber : owns
+Game "1" *-- "1..7" Round : collect history from round result string
+Game "1" *-- "1" FileLogger : uses to save history
+Player "1" *-- "1" SecretCode : owns
 Round ..> Result : produces
-SecretNumber ..> Result : creates via comparison
+SecretCode ..> Result : creates via comparison
 
 
 @enduml
