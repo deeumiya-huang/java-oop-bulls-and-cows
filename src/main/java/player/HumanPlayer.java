@@ -12,11 +12,12 @@ public class HumanPlayer extends Player{
     @Override
     public String makeGuess() {
         while (true) {
-            System.out.println("What's your guess?");
+            System.out.println("What's your guess? " + this.name + " :");
             String guess = InputHandler.nextLine();
             if (SecretCode.isValid(guess)) {
                 return guess;
             }
+            System.out.println("You choose an invalid code! try again!");
         }
     }
 }

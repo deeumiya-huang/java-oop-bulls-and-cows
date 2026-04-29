@@ -10,7 +10,7 @@ public class Result {
     }
 
     public boolean isFullMatch() {
-        return bulls == 4 && cows == 4;
+        return bulls == 4;
     }
     @Override
     public String toString() {
