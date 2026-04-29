@@ -29,6 +29,20 @@ public class SecretCode {
                 .collect(Collectors.joining());
     }
 
+    public static Result compare(String guess, SecretCode secretCode) {
+        String code = secretCode.toString();
+        int bulls = 0;
+        int cows = 0;
+        for (int i = 0; i < guess.length(); i++) {
+            if (guess.charAt(i) == code.charAt(i)){
+                bulls++;
+            } else if (code.indexOf(guess.charAt(i)) != -1) {
+                cows++;
+            }
+        }
+        return new Result(bulls, cows);
+    }
+
     @Override
     public String toString() {
         return value;
