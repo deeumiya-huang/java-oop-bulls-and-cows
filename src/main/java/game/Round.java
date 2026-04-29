@@ -19,10 +19,10 @@ public class Round {
     protected List<String> getPlayerGuessAndReturnResult(Player player, SecretCode target) {
         List<String> history = new ArrayList<>();
         String playerGuess = player.makeGuess();
-        Result playerResult = SecretCode.compare(playerGuess, target);
         String playerGuessString = player.getName() + " makes a guess: " + playerGuess;
         System.out.println(playerGuessString);
         history.add(playerGuessString);
+        Result playerResult = SecretCode.compare(playerGuess, target);
         String playerResultString = playerResult.toString();
         System.out.println(playerResultString);
         history.add(playerResultString);

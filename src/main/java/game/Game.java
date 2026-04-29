@@ -15,9 +15,9 @@ public class Game {
     private final Player player2;
     private int current_round = 1;
     private final int MAX_ROUND = 7;
-    protected GameStatus gameStatus = GameStatus.IN_PROGRESS; // default value when newing a game
+    protected GameStatus gameStatus = GameStatus.IN_PROGRESS; // default value when newing a game.
     private final FileLogger logger = new FileLogger();
-    private List<String> history = new ArrayList<>();
+    private final List<String> history = new ArrayList<>(); // prevent someone modify history to other content accidentally.
 
     public Game(Player player1, Player player2) {
         this.player1 = player1;
@@ -30,27 +30,30 @@ public class Game {
 
         SecretCode player1SecretCode = player1.getSecretCode();
         SecretCode player2SecretCode = player2.getSecretCode();
-        //TODO: should I put this loop in Round.loop()?
+        //TODO: should I put this loop in Round.start()? is it clear enough? if it is, the Round class only use to put specific function?
         for (int i = 0; i < MAX_ROUND; i++) {
-            Round round = new Round(this, current_round); //TODO: consider delete this or not.
+            Round round = new Round(this, current_round); //TODO: consider delete this(game) or not.
+            System.out.println("Round " + current_round + ":");
             current_round++;
             List<String> roundPlayer1ResultHistory = round.getPlayerGuessAndReturnResult(player1, player2SecretCode);
             history.addAll(roundPlayer1ResultHistory);
             List<String> roundPlayer2ResultHistory = round.getPlayerGuessAndReturnResult(player2, player1SecretCode);
             history.addAll(roundPlayer2ResultHistory);
-            checkAnyoneGuessCorrect(); //TODO: change game status to only in-progress, end? Do I have to separate win and draw?
+            checkAnyoneGuessCorrect(current_round); // change the gameStatus in this function.
             if (gameStatus == GameStatus.WIN || gameStatus == GameStatus.DRAW) {
-                System.out.println("Game Over!");
                 break;
             }
         }
 
     }
 
-    private void checkAnyoneGuessCorrect() {
+    private void checkAnyoneGuessCorrect(int current_round) {
+        String finishRoundString = "The game finish in Round " + current_round + ".";
         if (player1.guessCorrect && player2.guessCorrect) {
             gameStatus = GameStatus.DRAW;
             history.add("Draw!");
+            history.add(finishRoundString);
+            System.out.println(finishRoundString);
             if (player2 instanceof AiPlayer) {
                 System.out.println("A perfect stalemate. Great minds (and circuits) think alike!");
             } else {
@@ -60,6 +63,8 @@ public class Game {
         } else if (player1.guessCorrect) {
             gameStatus = GameStatus.WIN;
             history.add("player1 " + player1.getName() + "wins!");
+            history.add(finishRoundString);
+            System.out.println(finishRoundString);
             if (player2 instanceof AiPlayer) {
                 System.out.println("Wait, " + player1.getName() + "actually won? Let me check my code... Oh, I see the problem.");
                 System.out.println("Enjoy this victory, human—it won't happen again.");
@@ -69,6 +74,8 @@ public class Game {
         } else if (player2.guessCorrect) {
             gameStatus = GameStatus.WIN;
             history.add("player2 " + player2.getName() + "wins!");
+            history.add(finishRoundString);
+            System.out.println(finishRoundString);
             if (player2 instanceof AiPlayer) {
                 System.out.println("Victory is the only logical outcome. Better luck next time, biological lifeform.");
                 System.out.println("See you next time, " + player1.getName());

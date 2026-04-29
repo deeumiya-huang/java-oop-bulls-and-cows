@@ -5,7 +5,7 @@ import model.SecretCode;
 public abstract class Player {
     protected String name;
     private SecretCode secretCode;
-    public boolean guessCorrect = false;
+    public boolean guessCorrect = false; // TODO:how to decide private, protected, public
 
     public Player(String name) {
         this.name = name;
