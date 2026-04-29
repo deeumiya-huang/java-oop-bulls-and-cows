@@ -13,7 +13,19 @@ public class SecretCode {
     }
 
     public static boolean isValid(String code) {
-
+        if (code.length() != 4){
+            return false;
+        }
+        for (int i = 0; i < code.length(); i++) {
+            if (!code.matches("\\d+")) {
+                return false;
+            }
+            String front = code.substring(0, i);
+            String end = code.substring(i + 1);
+            if (front.indexOf(code.charAt(i)) != -1 || end.indexOf(code.charAt(i)) != -1) {
+                return false;
+            }
+        }
         return true;
     }
 
