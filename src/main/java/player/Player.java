@@ -3,14 +3,15 @@ package player;
 import model.SecretCode;
 
 public abstract class Player {
-    private String name;
+    protected String name;
     private SecretCode secretCode;
+    public boolean guessCorrect = false;
 
     public Player(String name) {
         this.name = name;
     }
-
-    protected boolean setupCode(String code) {
+    //TODO: is public right? or protected? but game can't get protected function to setup code. should I refactor the repo structure?
+    public boolean setupCode(String code) {
         if (SecretCode.isValid(code)) {
             this.secretCode = new SecretCode(code);
             return true;
@@ -18,7 +19,7 @@ public abstract class Player {
             return false;
         }
     };
-    abstract String makeGuess();
+    public abstract String makeGuess();
 
     public String getName() {
         return name;

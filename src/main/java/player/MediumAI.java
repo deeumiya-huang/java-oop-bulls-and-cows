@@ -8,7 +8,7 @@ public class MediumAI extends AiPlayer{
     }
 
     @Override
-    String makeGuess() {
-        return "";
+    public String makeGuess() {
+        return "Calculating probabilities... Your choice must be 0000!";
     }
 }

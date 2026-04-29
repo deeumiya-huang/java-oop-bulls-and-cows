@@ -9,7 +9,7 @@ public class FilePlayer extends Player{
 
 
     @Override
-    String makeGuess() {
+    public String makeGuess() {
         return "";
     }
 }

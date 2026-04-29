@@ -8,7 +8,7 @@ public class HardAI extends AiPlayer{
     }
 
     @Override
-    String makeGuess() {
-        return "";
+    public String makeGuess() {
+        return "I've simulated 10 million realities, and you lose in all of them. Your code is 0000!";
     }
 }
