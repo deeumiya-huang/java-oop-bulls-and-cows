@@ -19,7 +19,7 @@ public abstract class Player {
         } else {
             return false;
         }
-    };
+    }
     public abstract String makeGuess();
 
     public String getName() {

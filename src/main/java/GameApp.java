@@ -1,5 +1,4 @@
 import game.Game;
-import model.SecretCode;
 import player.*;
 import util.InputHandler;
 

@@ -5,13 +5,11 @@ import model.SecretCode;
 import player.Player;
 
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.List;
 
 public class Round {
     private final Game game;
     protected final int roundNumber;
-    protected Result result;
     public Round(Game game, int roundNumber) {
         this.game = game;
         this.roundNumber = roundNumber;

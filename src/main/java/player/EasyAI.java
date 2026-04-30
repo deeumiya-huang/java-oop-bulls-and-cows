@@ -1,7 +1,5 @@
 package player;
 
-import model.SecretCode;
-
 import static model.SecretCode.generateRandomCode;
 
 public class EasyAI extends AiPlayer{
