@@ -2,11 +2,13 @@ package game;
 
 import model.SecretCode;
 import player.AiPlayer;
+import player.FilePlayer;
 import player.HumanPlayer;
 import player.Player;
 import util.FileLogger;
 import util.InputHandler;
 
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -145,7 +147,7 @@ public class Game {
             }
         }
     }
-
+    //TODO: is () casting okay? better way?
     private void getPlayerSetupCode(Player player) {
         if (player instanceof AiPlayer) {
             ((AiPlayer) player).generateAndSetRandomCode();
@@ -159,8 +161,12 @@ public class Game {
                     System.out.println("you choose an invalid secret code! try again: ");
                 }
             }
-        } else { //TODO add fileplayer here}
-
+        } else if (player instanceof FilePlayer){
+            try {
+                ((FilePlayer) player).findSecretCodeInFileAndSetup();
+            } catch (IOException e) {
+                throw new RuntimeException(e); //TODO
+            }
         }
         SecretCode playerSecretCode = player.getSecretCode();
         history.add(player.getName()+ " secret code: " + playerSecretCode.toString());

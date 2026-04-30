@@ -3,6 +3,10 @@ import model.SecretCode;
 import player.*;
 import util.InputHandler;
 
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
@@ -47,8 +51,11 @@ public class GameApp {
 
     private Player getPlayer2() {
         while (true) {
-            System.out.println("Can you handle the Perfection of Code, or stick to a Mere Mortal (enter 1 or 2)?");
-            String choose = InputHandler.nextLine();
+            System.out.println("--- SELECT YOUR OPPONENT ---");
+            System.out.println("[1] AI: The Perfection of Code");
+            System.out.println("[2] Human: A Mere Mortal");
+            System.out.println("[3] Legacy: A Ghost from the Files");
+            System.out.print("Enter your choice (1, 2, or 3): ");            String choose = InputHandler.nextLine();
             if (Objects.equals(choose, "1")) {
                 System.out.println("Think you can outsmart my circuits? Good luck, you'll need it.");
                 while (true) {
@@ -68,6 +75,24 @@ public class GameApp {
                 System.out.println("A challenger approaches! Identify yourself, Challenger 2: ");
                 String player2Name = InputHandler.nextLine();
                 return new HumanPlayer(player2Name);
+            } else if (Objects.equals(choose, "3")) {
+                while (true) {
+                    System.out.println("What's the name of this 'Ghost' you're looking for? Enter the filename:");
+                    String input = InputHandler.nextLine();
+                    //check file valid
+                    Path filePath = Paths.get("io_files/input/", input);
+
+                    if (Files.exists(filePath) && Files.isRegularFile(filePath)) {
+                        System.out.println("Searching the archives... Ah, I remember this one.");
+                        try {
+                            return new FilePlayer("Ghost behind txt", filePath);
+                        } catch (IOException e) {
+                            throw new RuntimeException(e);
+                            //TODO: how to deal with the exception? and where should we deal with? keep throwing to main and deal with all together?
+                        }
+                    }
+                    System.out.println("Can't find the file, try again!");
+                }
             }
         }
     }
@@ -75,4 +100,5 @@ public class GameApp {
     public static void main(String[] args) {
         new GameApp().start();
     }
+
 }
