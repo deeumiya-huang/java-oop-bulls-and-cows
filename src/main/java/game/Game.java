@@ -74,7 +74,11 @@ public class Game {
             String newFileName = normalizeFileName(fileName);
 
             FileLogger logger = new FileLogger(newFileName);
-            logger.writeAll(history);
+            if (logger.writeAll(history)) {
+                System.out.println("Successfully saved your battle record!");
+            } else {
+                System.out.println("Oops! Something went wrong while saving. Please check your folder permissions.");
+            }
         }
     }
 
@@ -118,7 +122,7 @@ public class Game {
         } else if (player1.guessCorrect) {
             gameStatus = GameStatus.WIN;
             history.add("");
-            history.add("player1 " + player1.getName() + "wins!");
+            history.add("player1 " + player1.getName() + " wins!");
             history.add(finishRoundString);
             System.out.println(finishRoundString);
             if (player2 instanceof AiPlayer) {
@@ -130,7 +134,7 @@ public class Game {
         } else if (player2.guessCorrect) {
             gameStatus = GameStatus.LOSE;
             history.add("");
-            history.add("player2 " + player2.getName() + "wins!");
+            history.add("player2 " + player2.getName() + " wins!");
             history.add(finishRoundString);
             System.out.println(finishRoundString);
             if (player2 instanceof AiPlayer) {
