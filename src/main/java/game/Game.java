@@ -16,7 +16,6 @@ public class Game {
     private int current_round = 1;
     private final int MAX_ROUND = 7;
     protected GameStatus gameStatus = GameStatus.IN_PROGRESS; // default value when newing a game.
-    private final FileLogger logger = new FileLogger();
     private final List<String> history = new ArrayList<>(List.of("--Bulls & Cows game result--")); // prevent someone modify history to other content accidentally.
 
     public Game(Player player1, Player player2) {
@@ -44,16 +43,52 @@ public class Game {
             history.addAll(roundPlayer1ResultHistory);
             List<String> roundPlayer2ResultHistory = round.getPlayerGuessAndReturnResult(player2, player1SecretCode);
             history.addAll(roundPlayer2ResultHistory);
-
-            checkAnyoneGuessCorrect(current_round); // change the gameStatus in this function.
+            //TODO: is it clear enough?
+            checkAnyoneGuessCorrect(current_round); // change the gameStatus and also display outcome in this function.
             if (gameStatus == GameStatus.WIN || gameStatus == GameStatus.DRAW || gameStatus == GameStatus.LOSE) {
                 break;
             }
             current_round++;
         }
-        gameOverWithoutWinner();
-        System.out.println(history);
+        if (current_round > MAX_ROUND){
+            gameOverWithoutWinner();
+        }
 
+        askPlayerSaveResult();
+    }
+
+    private void askPlayerSaveResult() {
+        System.out.println("Do you want to save the result in a file?(enter 'y' if you want): ");
+        String input = InputHandler.nextLine();
+        if (input.equalsIgnoreCase("Y") || input.equalsIgnoreCase("yes")) {
+            boolean isValidFile = false;
+            String fileName = "";
+            while(!isValidFile){
+                System.out.println("Give me a file name that you want to record in: ");
+                fileName = InputHandler.nextLine();
+                isValidFile = isValidFileName(fileName);
+                if (!isValidFile) {
+                    System.out.println("Invalid file name!");
+                }
+            }
+            String newFileName = normalizeFileName(fileName);
+
+            FileLogger logger = new FileLogger(newFileName);
+            logger.writeAll(history);
+        }
+    }
+
+    private String normalizeFileName(String fileName) {
+        if (!fileName.toLowerCase().endsWith(".txt") && !fileName.toLowerCase().endsWith(".csv")) {
+            fileName += ".txt";
+        }
+        return fileName.toLowerCase();
+    }
+    //TODO: use java packages?
+    private boolean isValidFileName(String fileName) {
+        if (fileName == null || fileName.trim().isEmpty()) return false;
+        if (fileName.length() > 200) return false;
+        return fileName.matches("[^\\\\/:*?\"<>|]+");
     }
 
     private void gameOverWithoutWinner() {

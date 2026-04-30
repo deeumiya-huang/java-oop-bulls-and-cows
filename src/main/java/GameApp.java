@@ -15,6 +15,7 @@ public class GameApp {
             List<Player> players = initPlayers();
             Game game = new Game(players.get(0), players.get(1));
             game.start();
+            System.out.println("Game over!");
             continueToPlay = getPlayerRestartGame();
         }
 
