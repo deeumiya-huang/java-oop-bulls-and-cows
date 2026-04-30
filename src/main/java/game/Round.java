@@ -19,7 +19,7 @@ public class Round {
 
     protected List<String> getPlayerGuessAndReturnResult(Player player, SecretCode target) {
         List<String> history = new ArrayList<>();
-        String playerGuess = player.makeGuess();
+        String playerGuess = player.makeGuess(); // return a valid guess
         String playerGuessString = player.getName() + " makes a guess: " + playerGuess;
         System.out.println(playerGuessString);
         history.add(playerGuessString);

@@ -11,7 +11,7 @@ public abstract class AiPlayer extends Player{
     public void generateAndSetRandomCode() {
         String randomCode = generateRandomCode();
         this.setupCode(randomCode);
-        System.out.println(this.getName() + " has chosen it secret already.");
+        System.out.println(this.getName() + " has chosen its secret already.");
     }
 
 

@@ -10,6 +10,7 @@ public abstract class Player {
     public Player(String name) {
         this.name = name;
     }
+
     //TODO: is public right? or protected? but game can't get protected function to setup code. should I refactor the repo structure?
     public boolean setupCode(String code) {
         if (SecretCode.isValid(code)) {
