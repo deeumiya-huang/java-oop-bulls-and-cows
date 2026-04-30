@@ -55,7 +55,8 @@ public class GameApp {
             System.out.println("[1] AI: The Perfection of Code");
             System.out.println("[2] Human: A Mere Mortal");
             System.out.println("[3] Legacy: A Ghost from the Files");
-            System.out.print("Enter your choice (1, 2, or 3): ");            String choose = InputHandler.nextLine();
+            System.out.print("Enter your choice (1, 2, or 3): ");
+            String choose = InputHandler.nextLine();
             if (Objects.equals(choose, "1")) {
                 System.out.println("Think you can outsmart my circuits? Good luck, you'll need it.");
                 while (true) {

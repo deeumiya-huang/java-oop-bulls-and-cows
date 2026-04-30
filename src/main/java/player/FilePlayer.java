@@ -25,7 +25,7 @@ public class FilePlayer extends Player{
     }
 
     public void close() throws IOException {
-        reader.close(); // 記得最後要關掉
+        reader.close(); //TODO: close it at where?
     }
 
     @Override
