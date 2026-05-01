@@ -10,7 +10,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
-
+//TODO: why sometimes can't input in terminal when program running, is that normal?
 public class GameApp {
     public void start() {
         boolean continueToPlay = true;
@@ -24,7 +24,7 @@ public class GameApp {
                 game.start();
                 System.out.println("Game over!");
             } catch (Exception e) {
-                e.printStackTrace();
+                e.printStackTrace(); //TODO:
             }
             continueToPlay = getPlayerRestartGame();
         }
