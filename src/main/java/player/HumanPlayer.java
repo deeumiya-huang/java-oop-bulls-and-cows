@@ -8,6 +8,19 @@ public class HumanPlayer extends Player{
         super(name);
     }
 
+    @Override
+    public void setupCode() {
+        boolean setupSuccess = false;
+        while (!setupSuccess) {
+            System.out.println("Choose your secret, " + this.name + " : ");
+            String input = InputHandler.nextLine();
+            setupSuccess = this.setSecretCode(input);
+            if (!setupSuccess) {
+                System.out.println("you choose an invalid secret code! try again: ");
+            }
+        }
+    }
+
 
     @Override
     public String makeGuess() {

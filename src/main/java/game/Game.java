@@ -26,8 +26,9 @@ public class Game {
     }
 
     public void start() {
-        getPlayerSetupCode(player1);
-        getPlayerSetupCode(player2);
+        player1.setupCode();
+        player2.setupCode();
+        logPlayerSecretCode();
 
         SecretCode player1SecretCode = player1.getSecretCode();
         SecretCode player2SecretCode = player2.getSecretCode();
@@ -52,6 +53,13 @@ public class Game {
             gameOverWithoutWinner();
         }
         askPlayerSaveResult();
+    }
+
+    private void logPlayerSecretCode() {
+        SecretCode player1SecretCode = player1.getSecretCode();
+        history.add(player1.getName()+ " secret code: " + player1SecretCode.toString());
+        SecretCode player2SecretCode = player2.getSecretCode();
+        history.add(player2.getName()+ " secret code: " + player2SecretCode.toString());
     }
 
     private void displayRoundStart() {
@@ -150,28 +158,5 @@ public class Game {
             }
         }
     }
-    //TODO: add new abstract function in Player and implement in subclass to replace casting
-    private void getPlayerSetupCode(Player player) {
-        if (player instanceof AiPlayer) {
-            ((AiPlayer) player).generateAndSetRandomCode();
-        } else if (player instanceof HumanPlayer) {
-            boolean setupSuccess = false;
-            while (!setupSuccess) {
-                System.out.println("Choose your secret, " + player.getName() + " : ");
-                String input = InputHandler.nextLine();
-                setupSuccess = player.setupCode(input);
-                if (!setupSuccess) {
-                    System.out.println("you choose an invalid secret code! try again: ");
-                }
-            }
-        } else if (player instanceof FilePlayer){
-            try {
-                ((FilePlayer) player).findSecretCodeInFileAndSetup();
-            } catch (IOException e) {
-                throw new RuntimeException(e); //TODO
-            }
-        }
-        SecretCode playerSecretCode = player.getSecretCode();
-        history.add(player.getName()+ " secret code: " + playerSecretCode.toString());
-    }
+
 }

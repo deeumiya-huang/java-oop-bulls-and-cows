@@ -8,7 +8,7 @@ import java.io.FileReader;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
-
+//TODO: remember to go throung all the exception cause by this class and think where to catch them. also provide the default random code if code doesn't find in the file.
 public class FilePlayer extends Player{
     private BufferedReader reader;
     private final Path filePath;
@@ -40,27 +40,36 @@ public class FilePlayer extends Player{
         }
     }
 
-
-    public void findSecretCodeInFileAndSetup() throws IOException {
+    @Override
+    public void setupCode() {
         while (true) {
-            String line = getNextLine();
-            if (setupCode(line)){
+            String line;
+            try {
+                line = getNextLine();
+            } catch (IOException e) {
+                line = null; //TODO: should I pass up? or remain this.
+            } // if file can't read^ or file read to the end but can't find valid code, then generate random code to set secret code.
+            if (line == null){
+                line = SecretCode.generateRandomCode();
+            }
+            if (setSecretCode(line)){
                 System.out.println(name + " has chosen its secret already!");
                 break;
             }
         }
     }
 
-
-
     @Override
     public String makeGuess() {
         while (true) {
-            String line = null;
+            String line;
             try {
                 line = getNextLine();
             } catch (IOException e) {
-                throw new RuntimeException(e);
+                line = null;
+            }
+            if (line == null){
+                line = SecretCode.generateRandomCode();
             }
             if (SecretCode.isValid(line)){
                 System.out.println("Extracting old memories... I'll bet my corrupted sectors on this number: " + line +"!");

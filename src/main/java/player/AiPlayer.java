@@ -8,11 +8,17 @@ public abstract class AiPlayer extends Player{
         super(name);
     }
 
-    public void generateAndSetRandomCode() {
+    @Override
+    public void setupCode() {
         String randomCode = generateRandomCode();
-        this.setupCode(randomCode);
+        this.setSecretCode(randomCode);
         System.out.println(this.getName() + " has chosen its secret already.");
+
     }
+
+    public void generateAndSetRandomCode() {
+        }
+
 
 
 }
