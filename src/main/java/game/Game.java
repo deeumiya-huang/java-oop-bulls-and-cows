@@ -31,15 +31,11 @@ public class Game {
 
         SecretCode player1SecretCode = player1.getSecretCode();
         SecretCode player2SecretCode = player2.getSecretCode();
+
         //TODO: should I put this loop in Round.start()? is it clear enough? if it is, the Round class only use to put specific function?
         for (int i = 0; i < MAX_ROUND; i++) {
             Round round = new Round(this, current_round); //TODO: consider delete this(game) or not.
-
-            String separatorLine = "----------------";
-            history.add(separatorLine);
-            String roundStartString = "Round " + current_round + ":";
-            history.add(roundStartString);
-            System.out.println(roundStartString);
+            displayRoundStart();
 
             List<String> roundPlayer1ResultHistory = round.getPlayerGuessAndReturnResult(player1, player2SecretCode);
             history.addAll(roundPlayer1ResultHistory);
@@ -55,8 +51,15 @@ public class Game {
         if (current_round > MAX_ROUND){
             gameOverWithoutWinner();
         }
-
         askPlayerSaveResult();
+    }
+
+    private void displayRoundStart() {
+        String separatorLine = "----------------";
+        history.add(separatorLine);
+        String roundStartString = "Round " + current_round + ":";
+        history.add(roundStartString);
+        System.out.println(roundStartString);
     }
 
     private void askPlayerSaveResult() {
@@ -127,7 +130,7 @@ public class Game {
             history.add("player1 " + player1.getName() + " wins!");
             history.add(finishRoundString);
             System.out.println(finishRoundString);
-            if (player2 instanceof AiPlayer) {
+            if (player2 instanceof AiPlayer) { //TODO: add fileReader
                 System.out.println("Wait, " + player1.getName() + "actually won? Let me check my code... Oh, I see the problem.");
                 System.out.println("Enjoy this victory, human—it won't happen again.");
             } else {
@@ -139,7 +142,7 @@ public class Game {
             history.add("player2 " + player2.getName() + " wins!");
             history.add(finishRoundString);
             System.out.println(finishRoundString);
-            if (player2 instanceof AiPlayer) {
+            if (player2 instanceof AiPlayer) {  //TODO: add fileReader
                 System.out.println("Victory is the only logical outcome. Better luck next time, biological lifeform.");
                 System.out.println("See you next time, " + player1.getName());
             } else {
@@ -147,7 +150,7 @@ public class Game {
             }
         }
     }
-    //TODO: is () casting okay? better way?
+    //TODO: add new abstract function in Player and implement in subclass to replace casting
     private void getPlayerSetupCode(Player player) {
         if (player instanceof AiPlayer) {
             ((AiPlayer) player).generateAndSetRandomCode();

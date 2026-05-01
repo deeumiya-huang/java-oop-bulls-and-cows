@@ -16,9 +16,16 @@ public class GameApp {
         boolean continueToPlay = true;
         while(continueToPlay){
             List<Player> players = initPlayers();
-            Game game = new Game(players.get(0), players.get(1));
-            game.start();
-            System.out.println("Game over!");
+            Player p1 = players.get(0);
+            Player p2 = players.get(1);
+            //TODO: is that right?
+            try (p2){ // p2 might be filePlayer
+                Game game = new Game(p1, p2);
+                game.start();
+                System.out.println("Game over!");
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
             continueToPlay = getPlayerRestartGame();
         }
 
@@ -84,12 +91,7 @@ public class GameApp {
 
                     if (Files.exists(filePath) && Files.isRegularFile(filePath)) {
                         System.out.println("Searching the archives... Ah, I remember this one.");
-                        try {
-                            return new FilePlayer("Ghost behind txt", filePath);
-                        } catch (IOException e) {
-                            throw new RuntimeException(e);
-                            //TODO: how to deal with the exception? and where should we deal with? keep throwing to main and deal with all together?
-                        }
+                        return new FilePlayer("Ghost behind txt", filePath);
                     }
                     System.out.println("Can't find the file, try again!");
                 }

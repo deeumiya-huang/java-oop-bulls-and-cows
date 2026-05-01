@@ -2,7 +2,9 @@ package player;
 
 import model.SecretCode;
 
-public abstract class Player {
+import java.io.IOException;
+
+public abstract class Player implements AutoCloseable {
     protected String name;
     private SecretCode secretCode;
     public boolean guessCorrect = false; // TODO:how to decide private, protected, public
@@ -30,4 +32,8 @@ public abstract class Player {
         return secretCode;
     }
 
+    @Override
+    public void close() throws IOException {
+        // default: do nothing
+    }
 }
