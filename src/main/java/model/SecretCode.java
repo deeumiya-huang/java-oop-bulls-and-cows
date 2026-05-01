@@ -13,18 +13,14 @@ public class SecretCode {
     }
 
     public static boolean isValid(String code) {
-        if (code.length() != 4){
-            return false;
-        }
-        for (int i = 0; i < code.length(); i++) {
-            if (!code.matches("\\d+")) {
-                return false;
-            }
-            String front = code.substring(0, i);
-            String end = code.substring(i + 1);
-            if (front.indexOf(code.charAt(i)) != -1 || end.indexOf(code.charAt(i)) != -1) {
-                return false;
-            }
+        if (code == null || code.length() != 4) { return false;}
+
+        boolean[] seen = new boolean[10]; // default is false!
+        for (char c : code.toCharArray()) {
+            if (c < '0' || c > '9') { return false;}
+            int index = c - '0';
+            if(seen[index]) { return false;}
+            seen[index] = true;
         }
         return true;
     }
