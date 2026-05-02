@@ -6,7 +6,6 @@ import model.SecretCode;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
-import java.util.stream.Collectors;
 
 public class HardAI extends AiPlayer{
     private final Player opponent;
@@ -15,7 +14,7 @@ public class HardAI extends AiPlayer{
     private String guessRecord;
     private Result resultRecord;
     private int candidateAmount = 10 * 9 * 8 * 7;// Initialize with a predefined capacity to avoid frequent resizing and memory copying.
-    private List<String> candidates = new ArrayList<>(candidateAmount); // TODO: better way?
+    private final List<String> candidates = new ArrayList<>(candidateAmount); // TODO: better way?
     public HardAI(String name, Player opponent) {
         super(name);
         this.opponent = opponent;

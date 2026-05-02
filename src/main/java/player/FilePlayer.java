@@ -6,9 +6,8 @@ import java.io.BufferedReader;
 import java.io.FileNotFoundException;
 import java.io.FileReader;
 import java.io.IOException;
-import java.nio.file.Files;
 import java.nio.file.Path;
-//TODO: remember to go throung all the exception cause by this class and think where to catch them. also provide the default random code if code doesn't find in the file.
+
 public class FilePlayer extends Player{
     private BufferedReader reader;
     private final Path filePath;

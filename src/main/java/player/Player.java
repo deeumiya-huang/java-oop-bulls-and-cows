@@ -13,6 +13,7 @@ public abstract class Player implements AutoCloseable {
         this.name = name;
     }
 
+    // this method is called by subclass when they want to set their private SecretCode, and it will check if the code is valid before setting
     protected boolean setSecretCode(String code) {
         if (SecretCode.isValid(code)) {
             this.secretCode = new SecretCode(code);
@@ -21,6 +22,8 @@ public abstract class Player implements AutoCloseable {
             return false;
         }
     }
+
+    // subclass will override this method because they all have different setting way.
     public abstract void setupCode();
     public abstract String makeGuess();
 
@@ -33,7 +36,7 @@ public abstract class Player implements AutoCloseable {
     }
 
     @Override
-    public void close() throws IOException { //TODO: should I throw IOException in parent class or just throw in filePlayer?
+    public void close() throws IOException { //TODO: should I throw IOException in parent class or just throw in filePlayer and change it to runtime Exception?
         // default: do nothing
     }
 }
