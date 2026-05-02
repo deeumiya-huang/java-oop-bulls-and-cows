@@ -50,12 +50,12 @@ public class GameApp {
         String player1Name = InputHandler.nextLine();
         Player player1 = new HumanPlayer(player1Name);
         players.add(player1);
-        Player player2 = getPlayer2();
+        Player player2 = getPlayer2(player1);
         players.add(player2);
         return players;
     }
 
-    private Player getPlayer2() {
+    private Player getPlayer2(Player player1) {
         while (true) {
             System.out.println("--- SELECT YOUR OPPONENT ---");
             System.out.println("[1] AI: The Perfection of Code");
@@ -66,7 +66,7 @@ public class GameApp {
             if (Objects.equals(choose, "1")) {
                 System.out.println("Think you can outsmart my circuits? Good luck, you'll need it.");
                 while (true) {
-                    System.out.println("Challenger! Choose a mode.");
+                    System.out.println("Challenger! Choose a mode:");
                     System.out.println("Baby steps--1  Ready for Action--2  Legendary Status--3: ");
                     String mode = InputHandler.nextLine();
                     if (Objects.equals(mode, "1")) {
@@ -74,7 +74,7 @@ public class GameApp {
                     } else if (Objects.equals(mode, "2")) {
                         return new MediumAI("Binary Boss");
                     } else if (Objects.equals(mode, "3")) {
-                        return new HardAI("Neural Nightmare");
+                        return new HardAI("Neural Nightmare", player1);
                     }
                 }
             } else if (Objects.equals(choose, "2")) {
