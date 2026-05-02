@@ -1,14 +1,11 @@
 package game;
 
 import model.SecretCode;
-import player.AiPlayer;
-import player.FilePlayer;
-import player.HumanPlayer;
+
 import player.Player;
 import util.FileLogger;
 import util.InputHandler;
 
-import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -90,7 +87,12 @@ public class Game {
         } else if (gameStatus == GameStatus.LOSE) {
             winner = player2;
         }
-        String resultMessage = (gameStatus == GameStatus.DRAW || gameStatus == GameStatus.END)? "Draw! No one wins!": winner.getName() + " wins!";
+        String resultMessage;
+        if (gameStatus == GameStatus.DRAW || gameStatus == GameStatus.END) {
+            resultMessage = "Draw! No one wins!";
+        } else{
+            resultMessage = (winner != null)? (winner.getName() + " wins!"): "Unknown wins!";
+        }
         String finishMessage = "The game finish in Round " + current_round + ".";
 
         history.add("");

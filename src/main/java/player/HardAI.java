@@ -15,7 +15,7 @@ public class HardAI extends AiPlayer{
     private Result resultRecord;
     private int candidateAmount = 10 * 9 * 8 * 7;// Initialize with a predefined capacity to avoid frequent resizing and memory copying.
     private final List<String> candidates = new ArrayList<>(candidateAmount); // TODO: better way?
-    public HardAI(String name, Player opponent) {
+    public HardAI(String name, Player opponent) { //TODO: does it good to pass player1 as a parameter of constructor?
         super(name);
         this.opponent = opponent;
     }
