@@ -30,7 +30,8 @@ public class FileLogger {
             }
             return true;
         } catch (IOException e) {
-//            throw new RuntimeException(e); //TODO: what we usually do here?
+            // just catch local because I still want game continue even it can't save log.
+            // if we need to stop the whole game when logging failed, we need to modify here and pass up this exception.
             System.err.println("Logging failed: " + e);
             return false;
         }
