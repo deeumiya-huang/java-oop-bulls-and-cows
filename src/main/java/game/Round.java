@@ -21,7 +21,7 @@ public class Round {
         String playerGuessString = player.getName() + " makes a guess: " + playerGuess;
         System.out.println(playerGuessString);
         history.add(playerGuessString);
-        Result playerResult = SecretCode.compare(playerGuess, target);
+        Result playerResult = SecretCode.compare(playerGuess, target.toString());
         String playerResultString = playerResult.toString();
         System.out.println(playerResultString);
         history.add(playerResultString);

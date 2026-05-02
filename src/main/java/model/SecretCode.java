@@ -36,16 +36,25 @@ public class SecretCode {
                 .map(String::valueOf)
                 .collect(Collectors.joining());
     }
-
-    public static Result compare(String guess, SecretCode secretCode) {
-        String code = secretCode.toString();
+    //TODO: is that good that compare two different type? if not, change which one?
+    public static Result compare(String guess, String secretCode) {
         int bulls = 0;
         int cows = 0;
+
+        int[] count = new int[10];
         for (int i = 0; i < guess.length(); i++) {
-            if (guess.charAt(i) == code.charAt(i)){
+            char g = guess.charAt(i);
+            char c = secretCode.charAt(i);
+
+            if (g == c) {
                 bulls++;
-            } else if (code.indexOf(guess.charAt(i)) != -1) {
-                cows++;
+            } else {
+                if (count[g - '0'] < 0) {
+                    cows++;
+                }
+                if (count[c - '0'] > 0) { cows++; }
+                count[g - '0']++;
+                count[c - '0']--;
             }
         }
         return new Result(bulls, cows);
