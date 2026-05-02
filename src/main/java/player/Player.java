@@ -39,4 +39,8 @@ public abstract class Player implements AutoCloseable {
     public void close() throws IOException { //TODO: should I throw IOException in parent class or just throw in filePlayer and change it to runtime Exception?
         // default: do nothing
     }
+
+    public abstract void getVictoryMessage(Player player1);
+    public abstract void getDefeatMessage(Player player1);
+    public abstract void getDrawMessage(Player player1);
 }

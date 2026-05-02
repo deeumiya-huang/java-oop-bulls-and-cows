@@ -33,4 +33,21 @@ public class HumanPlayer extends Player{
             System.out.println("You choose an invalid code! try again!");
         }
     }
+
+    @Override
+    public void getVictoryMessage(Player loser) {
+        System.out.println("And the winner is..." + name + "! " + loser.getName() + ", would you like a tissue for those salty tears?");
+
+    }
+
+    @Override
+    public void getDefeatMessage(Player winner) {
+        System.out.println("And the winner is..." + winner.getName() + "! " + name + ", would you like a tissue for those salty tears?");
+
+    }
+
+    @Override
+    public void getDrawMessage(Player opponent) {
+        System.out.println("A tie? That’s just a fancy way of saying you both need a rematch.");
+    }
 }

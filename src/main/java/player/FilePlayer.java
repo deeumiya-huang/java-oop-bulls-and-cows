@@ -76,4 +76,19 @@ public class FilePlayer extends Player{
             }
         }
     }
+
+    @Override
+    public void getVictoryMessage(Player player1) {
+        System.out.println("It seems my 'corrupted' sectors were still smarter than your organic brain.");
+    }
+
+    @Override
+    public void getDefeatMessage(Player player1) {
+        System.out.println("System Failure... My memory fragments couldn't hold the sequence. Initiating self-deletion in 3... 2... 1... 📉");
+    }
+
+    @Override
+    public void getDrawMessage(Player player1) {
+        System.out.println("Total deadlock. My old data matches your current moves exactly. It's like looking in a mirror from 2010.");
+    }
 }

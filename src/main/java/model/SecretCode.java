@@ -36,7 +36,7 @@ public class SecretCode {
                 .map(String::valueOf)
                 .collect(Collectors.joining());
     }
-    //TODO: is that good that compare two different type? if not, change which one?
+
     public static Result compare(String guess, String secretCode) {
         int bulls = 0;
         int cows = 0;

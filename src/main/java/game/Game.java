@@ -30,29 +30,73 @@ public class Game {
         player2.setupCode();
         logPlayerSecretCode();
 
-        SecretCode player1SecretCode = player1.getSecretCode();
-        SecretCode player2SecretCode = player2.getSecretCode();
-
-        //TODO: should I put this loop in Round.start()? is it clear enough? if it is, the Round class only use to put specific function?
         for (int i = 0; i < MAX_ROUND; i++) {
-            Round round = new Round(this, current_round); //TODO: consider delete this(game) or not.
-            displayRoundStart();
+            Round round = new Round(current_round);
+            displayAndLogRoundStartMessage();
+            List<String> roundHistory = round.execute(player1, player2);
+            history.addAll(roundHistory);
 
-            List<String> roundPlayer1ResultHistory = round.getPlayerGuessAndReturnResult(player1, player2SecretCode);
-            history.addAll(roundPlayer1ResultHistory);
-            List<String> roundPlayer2ResultHistory = round.getPlayerGuessAndReturnResult(player2, player1SecretCode);
-            history.addAll(roundPlayer2ResultHistory);
-            //TODO: is it clear enough?
-            checkAnyoneGuessCorrect(current_round); // change the gameStatus and also display outcome in this function.
-            if (gameStatus == GameStatus.WIN || gameStatus == GameStatus.DRAW || gameStatus == GameStatus.LOSE) {
+            if (checkAnyoneGuessCorrectOrMaxRound()) {
                 break;
             }
             current_round++;
         }
-        if (current_round > MAX_ROUND){
-            gameOverWithoutWinner();
-        }
+
         askPlayerSaveResult();
+    }
+
+    private boolean checkAnyoneGuessCorrectOrMaxRound() {
+        if (player1.guessCorrect && player2.guessCorrect) {
+            gameStatus = GameStatus.DRAW;
+        } else if (player1.guessCorrect) {
+            gameStatus = GameStatus.WIN;
+        } else if (player2.guessCorrect) {
+            gameStatus = GameStatus.LOSE;
+        } else if (current_round == MAX_ROUND) {
+            gameStatus = GameStatus.END;
+        } else {
+            return false;
+        }
+
+        logGameConclusion();
+        displayFlavorMessage();
+        return true;
+    }
+
+    private void displayFlavorMessage() {
+        if (gameStatus == GameStatus.WIN) {
+            player2.getDefeatMessage(player1);
+        } else if (gameStatus == GameStatus.LOSE) {
+            player2.getVictoryMessage(player1);
+        } else if (gameStatus == GameStatus.DRAW) {
+            player2.getDrawMessage(player1);
+        } else if (gameStatus == GameStatus.END) {
+            displaySecretCode();
+        }
+    }
+
+    private void displaySecretCode() {
+        System.out.println("No one wins the game!");
+        System.out.println("The secret remains hidden... You've run out of chance!");
+        System.out.println("The secret code were: ");
+        System.out.println(player1.getName() + ": " + player1.getSecretCode().toString());
+        System.out.println(player2.getName() + ": " + player2.getSecretCode().toString());
+    }
+
+    private void logGameConclusion() {
+        Player winner = null;
+        if (gameStatus == GameStatus.WIN){
+            winner = player1;
+        } else if (gameStatus == GameStatus.LOSE) {
+            winner = player2;
+        }
+        String resultMessage = (gameStatus == GameStatus.DRAW || gameStatus == GameStatus.END)? "Draw! No one wins!": winner.getName() + " wins!";
+        String finishMessage = "The game finish in Round " + current_round + ".";
+
+        history.add("");
+        history.add(resultMessage);
+        history.add(finishMessage);
+        System.out.println(finishMessage);
     }
 
     private void logPlayerSecretCode() {
@@ -62,7 +106,7 @@ public class Game {
         history.add(player2.getName()+ " secret code: " + player2SecretCode.toString());
     }
 
-    private void displayRoundStart() {
+    private void displayAndLogRoundStartMessage() {
         String separatorLine = "----------------";
         history.add(separatorLine);
         String roundStartString = "Round " + current_round + ":";
@@ -108,56 +152,5 @@ public class Game {
         return fileName.matches("[^\\\\/:*?\"<>|]+");
     }
 
-    private void gameOverWithoutWinner() {
-        gameStatus = GameStatus.DRAW;
-        System.out.println("The secret remains hidden... You've run out of chance!");
-        System.out.println("The secret code were: ");
-        System.out.println(player1.getName() + ": " + player1.getSecretCode().toString());
-        System.out.println(player2.getName() + ": " + player2.getSecretCode().toString());
-        history.add("");
-        history.add("Draw! No one wins the game!");
-        history.add("The game finish in Round 7.");
-    }
-
-    private void checkAnyoneGuessCorrect(int current_round) {
-        String finishRoundString = "The game finish in Round " + current_round + ".";
-        if (player1.guessCorrect && player2.guessCorrect) {
-            gameStatus = GameStatus.DRAW;
-            history.add("");
-            history.add("Draw! No one wins the game!");
-            history.add(finishRoundString);
-            System.out.println(finishRoundString);
-            if (player2 instanceof AiPlayer) {
-                System.out.println("A perfect stalemate. Great minds (and circuits) think alike!");
-            } else {
-                System.out.println("A tie? That’s just a fancy way of saying you both need a rematch.");
-            }
-
-        } else if (player1.guessCorrect) {
-            gameStatus = GameStatus.WIN;
-            history.add("");
-            history.add("player1 " + player1.getName() + " wins!");
-            history.add(finishRoundString);
-            System.out.println(finishRoundString);
-            if (player2 instanceof AiPlayer) { //TODO: add fileReader
-                System.out.println("Wait, " + player1.getName() + "actually won? Let me check my code... Oh, I see the problem.");
-                System.out.println("Enjoy this victory, human—it won't happen again.");
-            } else {
-                System.out.println("And the winner is..." + player1.getName() + "! " + player2.getName() + ", would you like a tissue for those salty tears?");
-            }
-        } else if (player2.guessCorrect) {
-            gameStatus = GameStatus.LOSE;
-            history.add("");
-            history.add("player2 " + player2.getName() + " wins!");
-            history.add(finishRoundString);
-            System.out.println(finishRoundString);
-            if (player2 instanceof AiPlayer) {  //TODO: add fileReader
-                System.out.println("Victory is the only logical outcome. Better luck next time, biological lifeform.");
-                System.out.println("See you next time, " + player1.getName());
-            } else {
-                System.out.println("And the winner is..." + player2.getName() + "! " + player1.getName() + ", would you like a tissue for those salty tears?");
-            }
-        }
-    }
 
 }
