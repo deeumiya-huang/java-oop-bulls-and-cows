@@ -116,6 +116,7 @@ public class Game {
         System.out.println(player2.getName() + ": " + player2.getSecretCode().toString());
         history.add("");
         history.add("Draw! No one wins the game!");
+        history.add("The game finish in Round 7.");
     }
 
     private void checkAnyoneGuessCorrect(int current_round) {
