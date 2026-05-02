@@ -7,7 +7,7 @@ import java.io.IOException;
 public abstract class Player implements AutoCloseable {
     protected String name;
     private SecretCode secretCode; // private would be better if we need to modify it in the future, we don't need to modify all the subclass who call this variable.
-    public boolean guessCorrect = false; // TODO:how to decide private, protected, public
+    private boolean guessCorrect = false;
 
     public Player(String name) {
         this.name = name;
@@ -43,4 +43,12 @@ public abstract class Player implements AutoCloseable {
     public abstract void getVictoryMessage(Player player1);
     public abstract void getDefeatMessage(Player player1);
     public abstract void getDrawMessage(Player player1);
+
+    public boolean isGuessCorrect() {
+        return guessCorrect;
+    }
+
+    public void setGuessCorrect(boolean guessCorrect) {
+        this.guessCorrect = guessCorrect;
+    }
 }

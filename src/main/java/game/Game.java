@@ -46,11 +46,11 @@ public class Game {
     }
 
     private boolean checkAnyoneGuessCorrectOrMaxRound() {
-        if (player1.guessCorrect && player2.guessCorrect) {
+        if (player1.isGuessCorrect() && player2.isGuessCorrect()) {
             gameStatus = GameStatus.DRAW;
-        } else if (player1.guessCorrect) {
+        } else if (player1.isGuessCorrect()) {
             gameStatus = GameStatus.WIN;
-        } else if (player2.guessCorrect) {
+        } else if (player2.isGuessCorrect()) {
             gameStatus = GameStatus.LOSE;
         } else if (current_round == MAX_ROUND) {
             gameStatus = GameStatus.END;

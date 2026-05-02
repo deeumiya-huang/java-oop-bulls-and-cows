@@ -35,7 +35,7 @@ public class Round {
             String playerWinString = "Lucky guess! " + player.getName() + " found the secret!";
             System.out.println(playerWinString);
             history.add(playerWinString);
-            player.guessCorrect = true;
+            player.setGuessCorrect(true);
         }
     }
 
