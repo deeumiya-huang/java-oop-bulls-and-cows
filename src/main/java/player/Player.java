@@ -1,8 +1,7 @@
 package player;
 
+import model.Result;
 import model.SecretCode;
-
-import java.io.IOException;
 
 public abstract class Player implements AutoCloseable {
     protected String name;
@@ -36,7 +35,7 @@ public abstract class Player implements AutoCloseable {
     }
 
     @Override
-    public void close() throws IOException { //TODO: should I throw IOException in parent class or just throw in filePlayer and change it to runtime Exception?
+    public void close() {
         // default: do nothing
     }
 

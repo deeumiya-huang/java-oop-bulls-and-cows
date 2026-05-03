@@ -24,8 +24,6 @@ public class HardAI extends AiPlayer{
             guess = SecretCode.generateRandomCode();
             initialCandidates(); // initial candidate in first guess.
         } else {
-            candidates.removeIf(candidate -> !hasSameResult(candidate));
-            candidateAmount = candidates.size();
             guess = generateRandomGuessFromCandidates(candidateAmount);
         }
 
@@ -39,7 +37,7 @@ public class HardAI extends AiPlayer{
     public void getFeedback(Result playerResult) {
         guessRecord = playerResult.getGuess();
         lastResultRecord = playerResult;
-        candidates.removeIf(candidate -> !hasSameResult(candidate));
+        candidates.removeIf(this::hasDifferentResult);
         candidateAmount = candidates.size();
     }
 
@@ -49,9 +47,9 @@ public class HardAI extends AiPlayer{
         return candidates.get(index);
     }
 
-    private boolean hasSameResult(String candidate) {
+    private boolean hasDifferentResult(String candidate) {
         Result result = SecretCode.compare(candidate, guessRecord);
-        return result.equals(lastResultRecord);
+        return !result.equals(lastResultRecord);
     }
 
     private void initialCandidates() {

@@ -32,9 +32,13 @@ public class FilePlayer extends Player{
         return reader.readLine();
     }
     @Override
-    public void close() throws IOException {
+    public void close() {
         if (reader != null) {
-            reader.close();
+            try {
+                reader.close();
+            } catch (IOException e) {
+                throw new RuntimeException(e);
+            }
             reader = null;
         }
     }
@@ -46,7 +50,7 @@ public class FilePlayer extends Player{
             try {
                 line = getNextLine();
             } catch (IOException e) {
-                line = null; //TODO: should I pass up? or remain this.
+                line = null;
             } // if file can't read^ or file read to the end but can't find valid code, then generate random code to set secret code.
             if (line == null){
                 line = SecretCode.generateRandomCode();

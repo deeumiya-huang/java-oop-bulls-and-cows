@@ -18,7 +18,7 @@ public class FileLogger {
     public boolean writeAll(List<String> history) {
         Path parent = Path.of("io_files/output/");
         Path filePath = parent.resolve(fileName);
-        // TODO: do we need two layer of try?
+
         try {
             // create the folder if it isn't exist.
             Files.createDirectories(parent);
