@@ -51,4 +51,8 @@ public abstract class Player implements AutoCloseable {
     public void setGuessCorrect(boolean guessCorrect) {
         this.guessCorrect = guessCorrect;
     }
+
+    public void getFeedback(Result playerResult) {
+        // noop, most players don't need this
+    }
 }

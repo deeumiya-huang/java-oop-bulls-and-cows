@@ -31,6 +31,8 @@ public class Round {
         System.out.println(playerResultString);
         history.add(playerResultString);
 
+        player.getFeedback(playerResult);
+
         if (playerResult.isFullMatch()) {
             String playerWinString = "Lucky guess! " + player.getName() + " found the secret!";
             System.out.println(playerWinString);

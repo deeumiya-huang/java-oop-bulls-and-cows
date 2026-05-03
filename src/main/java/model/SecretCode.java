@@ -57,7 +57,7 @@ public class SecretCode {
                 count[c - '0']--;
             }
         }
-        return new Result(bulls, cows);
+        return new Result(guess, bulls, cows);
     }
 
     @Override

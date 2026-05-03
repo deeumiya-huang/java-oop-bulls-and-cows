@@ -8,10 +8,12 @@ import java.util.Objects;
  * The getter methods would be bulls() and cows().
 */
 public class Result {
+    private final String guess;
     private final int bulls;
     private final int cows;
 
-    public Result(int bulls, int cows) {
+    public Result(String guess, int bulls, int cows) {
+        this.guess = guess;
         this.bulls = bulls;
         this.cows = cows;
     }
@@ -31,6 +33,10 @@ public class Result {
             return this.bulls == other.bulls && this.cows == other.cows;
         }
         return false;
+    }
+
+    public String getGuess() {
+        return guess;
     }
 
     @Override
