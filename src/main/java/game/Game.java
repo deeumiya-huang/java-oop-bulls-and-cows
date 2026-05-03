@@ -134,7 +134,7 @@ public class Game {
 
             FileLogger logger = new FileLogger(newFileName);
             if (logger.writeAll(history)) {
-                System.out.println("Successfully saved your battle record!");
+                System.out.println("Successfully saved battle record!");
             } else {
                 System.out.println("Oops! Something went wrong while saving. Please check your folder permissions.");
             }
@@ -147,7 +147,7 @@ public class Game {
         }
         return fileName.toLowerCase();
     }
-    //TODO: use java packages?
+
     private boolean isValidFileName(String fileName) {
         if (fileName == null || fileName.trim().isEmpty()) return false;
         if (fileName.length() > 200) return false;

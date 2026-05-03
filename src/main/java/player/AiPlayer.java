@@ -18,15 +18,15 @@ public abstract class AiPlayer extends Player{
 
     @Override
     public void getVictoryMessage(Player loser) {
-        System.out.println("Victory is the only logical outcome. Better luck next time, biological lifeform.");
-        System.out.println("See you next time, " + loser.getName());
+        System.out.println("Victory is the only logical outcome. Better luck next time, "+ loser.getName());
+        System.out.println("See you next time!");
 
     }
 
     @Override
     public void getDefeatMessage(Player winner) {
         System.out.println("Wait, " + winner.getName() + "actually won? Let me check my code... Oh, I see the problem.");
-        System.out.println("Enjoy this victory, human—it won't happen again.");
+        System.out.println("Enjoy this victory, " + winner.getName() + "it won't happen again.");
 
     }
 

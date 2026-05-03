@@ -79,7 +79,7 @@ public class FilePlayer extends Player{
 
     @Override
     public void getVictoryMessage(Player player1) {
-        System.out.println("It seems my 'corrupted' sectors were still smarter than your organic brain.");
+        System.out.println("It seems my 'corrupted' sectors were still working!");
     }
 
     @Override
