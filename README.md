@@ -8,7 +8,10 @@ This project is a Java-based implementation of the classic logic game **Bulls an
 ## How to play
 * Choose two types of player for each game, then the game will start!
 * The core objective is to guess the opponent's 4-digit secret code (no repeating digits) within seven attempts.
+## Demo
+![Demo](docs/demo.gif)
 ***
+
 ## Features
 *   **Diverse Player Modes**: Support for Human vs. Computer and Computer vs. Computer matchups.
 *   **AI Difficulty Levels**:
