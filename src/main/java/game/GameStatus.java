@@ -1,5 +1,5 @@
 package game;
-
+// GameStatus win and lose is based on player1.
 public enum GameStatus {
     WAITING, IN_PROGRESS, WIN, LOSE, DRAW, END
 }

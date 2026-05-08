@@ -43,16 +43,16 @@ public class GameApp {
     private List<Player> initPlayers() {
         List<Player> players = new ArrayList<>();
         System.out.println("Hello, Human! Ready for the fight?");
-        Player player1 = getPlayer(1);
+        Player player1 = getPlayer1();
         players.add(player1);
-        Player player2 = getPlayer(2);
+        Player player2 = getPlayer2(player1);
         players.add(player2);
         return players;
     }
 
-    private Player getPlayer(int playerNum) {
+    private Player getPlayer1() {
         while (true) {
-            System.out.println("--- SELECT PLAYER " + playerNum + " ---");
+            System.out.println("--- SELECT PLAYER 1 ---");
             System.out.println("[1] AI: The Perfection of Code");
             System.out.println("[2] Human: A Mere Mortal");
             System.out.println("[3] Legacy: A Ghost from the Files");
@@ -60,9 +60,34 @@ public class GameApp {
             String choice = InputHandler.nextLine();
 
             switch (choice) {
-                case "1": return createAiPlayer(playerNum);
-                case "2": return createHumanPlayer(playerNum);
-                case "3": return createFilePlayer(playerNum);
+                case "1": return createAiPlayer(1);
+                case "2": return createHumanPlayer(1);
+                case "3": return createFilePlayer(1);
+                default: System.out.println("Invalid choice, human. Try again.");
+            }
+        }
+    }
+
+    private Player getPlayer2(Player opponent) {
+        while (true) {
+            System.out.println("--- SELECT PLAYER 2 ---");
+            System.out.println("[1] AI: The Perfection of Code");
+            System.out.println("[2] Human: A Mere Mortal");
+            System.out.println("[3] Legacy: A Ghost from the Files");
+            System.out.print("Enter your choice (1, 2, or 3): ");
+            String choice = InputHandler.nextLine();
+
+            switch (choice) {
+                case "1": return createAiPlayer(2);
+                case "2": {
+                    if (opponent instanceof HumanPlayer) {
+                        System.out.println("Wanna crush a fellow human? Don't be so mean! Choose another opponent!");
+                        break;
+                    } else {
+                        return createHumanPlayer(2);
+                    }
+                }
+                case "3": return createFilePlayer(2);
                 default: System.out.println("Invalid choice, human. Try again.");
             }
 
@@ -84,12 +109,7 @@ public class GameApp {
     }
 
     private Player createHumanPlayer(int playerNum) {
-        if (playerNum == 1) {
-            System.out.println("Every legend starts with a name. What’s yours?");
-        } else {
-            System.out.println("Wanna crush a fellow human? Go ahead, I won't tell their mom.");
-            System.out.println("A challenger approaches! Identify yourself, Challenger: ");
-        }
+        System.out.println("Every legend starts with a name. What’s yours?");
         String playerName = InputHandler.nextLine();
         return new HumanPlayer("player" + playerNum +" " +playerName);
     }
